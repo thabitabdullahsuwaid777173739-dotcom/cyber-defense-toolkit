@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cyber Defense Toolkit — منصة الأمن السيبراني الدفاعي</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #06b6d4;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header {
+    background: linear-gradient(135deg, #0f172a, #164e63);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 19px; color: #fff; }
+  header p { margin: 4px 0 0; font-size: 12.5px; color: #cbd5e1; }
+  .pill {
+    background: rgba(6, 182, 212, 0.15);
+    border: 1px solid var(--cyan);
+    color: #67e8f9;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .container { max-width: 1000px; margin: 20px auto; padding: 0 14px 40px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--cyan);
+    color: #082f49;
+    border-color: var(--cyan);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16.5px; color: #67e8f9; }
+  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #e2e8f0; }
+  input, textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  textarea { min-height: 90px; resize: vertical; font-family: monospace; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .btn {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .btn-cyan { background: var(--cyan); color: #082f49; }
+  .btn-green { background: var(--green); color: #022c22; }
+  .btn-amber { background: var(--amber); color: #451a03; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .hidden { display: none; }
+  .meter {
+    height: 10px;
+    background: var(--surface);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 12px;
+  }
+  .meter-fill { height: 100%; width: 0%; transition: width 0.3s, background 0.3s; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-box .val { font-size: 18px; font-weight: 800; color: #fff; margin-top: 4px; }
+  .stat-box .lbl { font-size: 12px; color: var(--muted); }
+  .result-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 13px;
+    word-break: break-all;
+    direction: ltr;
+    text-align: left;
+  }
+  .flag-list { list-style: none; padding: 0; margin: 10px 0 0; }
+  .flag-list li {
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    background: var(--surface);
+    border-right: 4px solid var(--cyan);
+  }
+  .flag-danger { border-right-color: var(--red) !important; color: #fecaca; }
+  .flag-warn { border-right-color: var(--amber) !important; color: #fde68a; }
+  .flag-safe { border-right-color: var(--green) !important; color: #a7f3d0; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🛡️ Cyber Defense Toolkit — منصة الأمن السيبراني الدفاعي</h1>
+    <p>تعمل محلياً 100% داخل المتصفح عبر Web Crypto API بدون إرسال أي بيانات لأي سيرفر</p>
+  </div>
+  <span class="pill">Zero-Knowledge • Client-Side</span>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="switchTab('tab-pass', this)">🔑 محلل قوة كلمات المرور والإنتروبيا</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tab-crypto', this)">🔐 خزنة AES-256 والتجزئة (SHA)</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tab-url', this)">🌐 كاشف روابط التصيد (Phishing)</button>
+  </div>
+
+  <!-- 1. Password Entropy Analyzer & Generator -->
+  <div id="tab-pass" class="card">
+    <h2>🔑 محلل كلمات المرور وحاسبة الإنتروبيا (Password Entropy Analyzer)</h2>
+    <label for="passInput">أدخل كلمة مرور لتحليلها رياضياً (لا تغادر جهازك):</label>
+    <input type="text" id="passInput" placeholder="اكتب كلمة مرور للتجربة..." oninput="analyzePassword()" dir="ltr" />
+
+    <div class="meter"><div id="passMeter" class="meter-fill"></div></div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="lbl">التقييم الأمني</div><div id="passRating" class="val">—</div></div>
+      <div class="stat-box"><div class="lbl">الإنتروبيا (Entropy)</div><div id="passEntropy" class="val">0 bits</div></div>
+      <div class="stat-box"><div class="lbl">حجم الفضاء (Pool)</div><div id="passPool" class="val">0</div></div>
+      <div class="stat-box"><div class="lbl">زمن الكسر التقديري (GPU)</div><div id="passCrack" class="val">—</div></div>
+    </div>
+
+    <ul id="passFeedback" class="flag-list"></ul>
+
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+    <h2>⚡ مولّد كلمات مرور مشفر (CSPRNG)</h2>
+    <div class="row">
+      <div>
+        <label for="genLen">طول كلمة المرور:</label>
+        <input type="number" id="genLen" value="18" min="8" max="64" />
+      </div>
+      <div style="display:flex;align-items:end;padding-bottom:12px;">
+        <button type="button" class="btn btn-cyan" style="width:100%;" onclick="generateSecurePassword()">🎲 توليد كلمة مرور قوية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. AES-256-GCM Vault & SHA Hashing -->
+  <div id="tab-crypto" class="card hidden">
+    <h2>🔐 تشفير وفك تشفير محلي (AES-256-GCM + PBKDF2)</h2>
+    <label for="cryptoText">النص الأصلي (للتشفير) أو النص المشفّر Base64 (لفك التشفير):</label>
+    <textarea id="cryptoText" placeholder="أدخل النص هنا..."></textarea>
+
+    <label for="cryptoKey">كلمة السر السرية (Passphrase):</label>
+    <input type="password" id="cryptoKey" placeholder="أدخل مفتاح التشفير السري..." />
+
+    <div class="btn-group">
+      <button type="button" class="btn btn-green" onclick="encryptAES()">🔒 تشفير بـ AES-256-GCM</button>
+      <button type="button" class="btn btn-amber" onclick="decryptAES()">🔓 فك التشفير</button>
+      <button type="button" class="btn btn-outline" onclick="copyResult('cryptoOutput')">📋 نسخ الناتج</button>
+    </div>
+
+    <label>الناتج:</label>
+    <div id="cryptoOutput" class="result-box">سيظهر الناتج هنا...</div>
+
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+    <h2>🧾 بصمات التحقق التشفيرية (SHA-256 / SHA-512)</h2>
+    <label for="hashInput">أدخل أي نص لحساب بصمته فوراً:</label>
+    <input type="text" id="hashInput" placeholder="اكتب نصاً للتحقق من سلامته..." oninput="computeHashes()" />
+    <label>SHA-256:</label>
+    <div id="sha256Out" class="result-box" style="margin-bottom:10px;">—</div>
+    <label>SHA-512:</label>
+    <div id="sha512Out" class="result-box">—</div>
+  </div>
+
+  <!-- 3. Phishing URL Inspector -->
+  <div id="tab-url" class="card hidden">
+    <h2>🌐 كاشف روابط التصيد الاحتيالي (Phishing URL Inspector)</h2>
+    <label for="urlInput">الصق الرابط المراد فحصه (دون فتحه):</label>
+    <input type="text" id="urlInput" placeholder="مثال: http://192.168.1.5/login-verify-bank.com" dir="ltr" />
+
+    <div class="btn-group">
+      <button type="button" class="btn btn-cyan" onclick="inspectURL()">🔍 فحص الرابط أمنياً</button>
+      <button type="button" class="btn btn-outline" onclick="loadSamplePhish()">🧪 تجربة رابط مشبوه</button>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="lbl">درجة الخطورة</div><div id="urlScore" class="val">—</div></div>
+      <div class="stat-box"><div class="lbl">التصنيف</div><div id="urlVerdict" class="val">—</div></div>
+      <div class="stat-box"><div class="lbl">البروتوكول</div><div id="urlProto" class="val">—</div></div>
+    </div>
+
+    <ul id="urlFlags" class="flag-list"></ul>
+  </div>
+
+  <footer>
+    Developed by <strong>Thabit Abdullah Yahya Salem Suwaid</strong> — Defensive Cybersecurity Portfolio Project
+  </footer>
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll(".card").forEach(c => c.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  /* ===== 1. Password Entropy Analyzer ===== */
+  function analyzePassword() {
+    const pwd = document.getElementById("passInput").value;
+    const fb = document.getElementById("passFeedback");
+    const meter = document.getElementById("passMeter");
+
+    if (!pwd) {
+      document.getElementById("passRating").textContent = "—";
+      document.getElementById("passEntropy").textContent = "0 bits";
+      document.getElementById("passPool").textContent = "0";
+      document.getElementById("passCrack").textContent = "—";
+      meter.style.width = "0%";
+      fb.innerHTML = "";
+      return;
+    }
+
+    let pool = 0;
+    const hasLower = /[a-z]/.test(pwd);
+    const hasUpper = /[A-Z]/.test(pwd);
+    const hasDigit = /[0-9]/.test(pwd);
+    const hasSymbol = /[^a-zA-Z0-9]/.test(pwd);
+    if (hasLower) pool += 26;
+    if (hasUpper) pool += 26;
+    if (hasDigit) pool += 10;
+    if (hasSymbol) pool += 32;
+
+    const entropy = pwd.length * Math.log2(pool || 1);
+    const guessesPerSec = 1e10; // 10 billion guesses/sec (modern GPU rig)
+    const seconds = Math.pow(2, entropy) / guessesPerSec;
+
+    let rating = "ضعيفة جداً", color = "#ef4444", pct = 20;
+    if (entropy >= 80) { rating = "ممتازة (مشفرة)"; color = "#10b981"; pct = 100; }
+    else if (entropy >= 60) { rating = "قوية"; color = "#06b6d4"; pct = 78; }
+    else if (entropy >= 40) { rating = "متوسطة"; color = "#f59e0b"; pct = 50; }
+
+    document.getElementById("passRating").textContent = rating;
+    document.getElementById("passRating").style.color = color;
+    document.getElementById("passEntropy").textContent = entropy.toFixed(1) + " bits";
+    document.getElementById("passPool").textContent = pool + " حرف";
+    document.getElementById("passCrack").textContent = formatTime(seconds);
+    meter.style.width = pct + "%";
+    meter.style.background = color;
+
+    const notes = [];
+    if (pwd.length < 12) notes.push({ cls: "flag-danger", msg: "⚠️ الطول أقل من 12 حرفاً؛ يُنصح بـ 14 حرفاً على الأقل." });
+    if (!hasUpper || !hasLower) notes.push({ cls: "flag-warn", msg: "⚠️ ادمج بين الأحرف الكبيرة والصغيرة لرفع الإنتروبيا." });
+    if (!hasDigit) notes.push({ cls: "flag-warn", msg: "⚠️ لا تحتوي على أرقام." });
+    if (!hasSymbol) notes.push({ cls: "flag-warn", msg: "⚠️ لا تحتوي على رموز خاصة (!@#$%)." });
+    if (/(.)\1{2,}/.test(pwd)) notes.push({ cls: "flag-danger", msg: "⚠️ تم اكتشاف تكرار متتالي لنفس الحرف." });
+    if (/1234|abcd|qwerty|password|admin/i.test(pwd)) notes.push({ cls: "flag-danger", msg: "⚠️ تحتوي على نمط شائع يسهل تخمينه في قوائم الكلمات." });
+    if (!notes.length) notes.push({ cls: "flag-safe", msg: "✅ كلمة مرور قوية ومتوازنة ومقاومة للتخمين." });
+
+    fb.innerHTML = notes.map(n => `<li class="${n.cls}">${n.msg}</li>`).join("");
+  }
+
+  function formatTime(sec) {
+    if (sec < 1) return "أقل من ثانية";
+    if (sec < 60) return Math.round(sec) + " ثانية";
+    if (sec < 3600) return Math.round(sec / 60) + " دقيقة";
+    if (sec < 86400) return Math.round(sec / 3600) + " ساعة";
+    if (sec < 31536000) return Math.round(sec / 86400) + " يوم";
+    const yrs = sec / 31536000;
+    if (yrs < 1e6) return Math.round(yrs).toLocaleString() + " سنة";
+    if (yrs < 1e9) return (yrs / 1e6).toFixed(1) + " مليون سنة";
+    return "مليارات السنين";
+  }
+
+  function generateSecurePassword() {
+    const len = Math.min(64, Math.max(8, Number(document.getElementById("genLen").value) || 18));
+    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}";
+    const arr = new Uint32Array(len);
+    crypto.getRandomValues(arr);
+    let out = "";
+    for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+    document.getElementById("passInput").value = out;
+    analyzePassword();
+  }
+
+  /* ===== 2. AES-256-GCM & SHA Hashing ===== */
+  function bytesToB64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function deriveKey(password, salt) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+      baseKey,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+  }
+
+  async function encryptAES() {
+    const text = document.getElementById("cryptoText").value;
+    const pass = document.getElementById("cryptoKey").value;
+    const out = document.getElementById("cryptoOutput");
+    if (!text || !pass) { out.textContent = "⚠️ يرجى إدخال النص وكلمة السر أولاً."; return; }
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(pass, salt);
+      const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(text));
+      const combined = new Uint8Array(salt.length + iv.length + cipher.byteLength);
+      combined.set(salt, 0);
+      combined.set(iv, 16);
+      combined.set(new Uint8Array(cipher), 28);
+      out.textContent = bytesToB64(combined);
+    } catch (e) {
+      out.textContent = "❌ خطأ في التشفير: تأكد من فتح الصفحة عبر HTTPS.";
+    }
+  }
+
+  async function decryptAES() {
+    const b64 = document.getElementById("cryptoText").value.trim();
+    const pass = document.getElementById("cryptoKey").value;
+    const out = document.getElementById("cryptoOutput");
+    if (!b64 || !pass) { out.textContent = "⚠️ يرجى إدخال النص المشفر وكلمة السر أولاً."; return; }
+    try {
+      const data = b64ToBytes(b64);
+      const salt = data.slice(0, 16);
+      const iv = data.slice(16, 28);
+      const cipher = data.slice(28);
+      const key = await deriveKey(pass, salt);
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
+      out.textContent = new TextDecoder().decode(plain);
+    } catch (e) {
+      out.textContent = "❌ فشل فك التشفير: كلمة السر خاطئة أو النص المشفر تالف.";
+    }
+  }
+
+  async function computeHashes() {
+    const txt = document.getElementById("hashInput").value;
+    if (!txt) {
+      document.getElementById("sha256Out").textContent = "—";
+      document.getElementById("sha512Out").textContent = "—";
+      return;
+    }
+    const buf = new TextEncoder().encode(txt);
+    const h256 = await crypto.subtle.digest("SHA-256", buf);
+    const h512 = await crypto.subtle.digest("SHA-512", buf);
+    const toHex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+    document.getElementById("sha256Out").textContent = toHex(h256);
+    document.getElementById("sha512Out").textContent = toHex(h512);
+  }
+
+  function copyResult(id) {
+    navigator.clipboard.writeText(document.getElementById(id).textContent);
+  }
+
+  /* ===== 3. Phishing URL Inspector ===== */
+  function loadSamplePhish() {
+    document.getElementById("urlInput").value = "http://secure-login.verify-account.bank-update.xyz/auth@confirm?id=88412";
+    inspectURL();
+  }
+
+  function inspectURL() {
+    const raw = document.getElementById("urlInput").value.trim();
+    const list = document.getElementById("urlFlags");
+    if (!raw) return;
+
+    let url;
+    try {
+      url = new URL(raw.startsWith("http") ? raw : "http://" + raw);
+    } catch {
+      list.innerHTML = `<li class="flag-danger">❌ صيغة الرابط غير صالحة.</li>`;
+      return;
+    }
+
+    let score = 0;
+    const flags = [];
+
+    if (url.protocol !== "https:") {
+      score += 25;
+      flags.push({ cls: "flag-danger", msg: "⚠️ الرابط لا يستخدم تشفير HTTPS الآمن." });
+    } else {
+      flags.push({ cls: "flag-safe", msg: "✅ يستخدم بروتوكول HTTPS مشفر." });
+    }
+
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(url.hostname)) {
+      score += 35;
+      flags.push({ cls: "flag-danger", msg: "🚨 يستخدم عنوان IP مباشر بدلاً من اسم نطاق رسمي." });
+    }
+
+    if (raw.includes("@")) {
+      score += 30;
+      flags.push({ cls: "flag-danger", msg: "🚨 يحتوي على رمز (@) الذي يُستخدم لإخفاء الوجهة الحقيقية للرابط." });
+    }
+
+    if (url.hostname.includes("xn--")) {
+      score += 30;
+      flags.push({ cls: "flag-danger", msg: "🚨 تم اكتشاف ترميز Punycode (xn--) المحتمل لانتحال النطاقات (Homograph Attack)." });
+    }
+
+    const parts = url.hostname.split(".");
+    if (parts.length >= 4) {
+      score += 20;
+      flags.push({ cls: "flag-warn", msg: `⚠️ عدد النطاقات الفرعية مرتفع (${parts.length - 2} نطاق فرعي)، وهو أسلوب شائع في التصيد.` });
+    }
+
+    const riskyTLDs = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".gq", ".click", ".zip"];
+    if (riskyTLDs.some(t => url.hostname.endsWith(t))) {
+      score += 20;
+      flags.push({ cls: "flag-warn", msg: "⚠️ امتداد النطاق (TLD) من الامتدادات كثيرة الاستخدام في روابط التصيد." });
+    }
+
+    const shorteners = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly"];
+    if (shorteners.includes(url.hostname)) {
+      score += 15;
+      flags.push({ cls: "flag-warn", msg: "⚠️ رابط مختصر يُخفي الوجهة الحقيقية؛ افحصه قبل الفتح." });
+    }
+
+    if (/(login|verify|secure|account|update|bank|wallet|confirm)/i.test(url.href)) {
+      score += 15;
+      flags.push({ cls: "flag-warn", msg: "⚠️ يحتوي على كلمات حساسة شائعة في صفحات التصيد (login / verify / bank)." });
+    }
+
+    if (raw.length > 75) {
+      score += 10;
+      flags.push({ cls: "flag-warn", msg: `⚠️ الرابط طويل جداً (${raw.length} حرفاً).` });
+    }
+
+    score = Math.min(100, score);
+    let verdict = "آمن نسبياً ✅", color = "#10b981";
+    if (score >= 60) { verdict = "خطر تصيد مرتفع 🚨"; color = "#ef4444"; }
+    else if (score >= 30) { verdict = "مشبوه — احذر ⚠️"; color = "#f59e0b"; }
+
+    document.getElementById("urlScore").textContent = score + " / 100";
+    document.getElementById("urlScore").style.color = color;
+    document.getElementById("urlVerdict").textContent = verdict;
+    document.getElementById("urlVerdict").style.color = color;
+    document.getElementById("urlProto").textContent = url.protocol.replace(":", "").toUpperCase();
+
+    list.innerHTML = flags.map(f => `<li class="${f.cls}">${f.msg}</li>`).join("");
+  }
+</script>
+</body>
+</html>
